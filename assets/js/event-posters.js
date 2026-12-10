@@ -1,5 +1,5 @@
 (() => {
-    document.querySelectorAll(".scaryoke-poster-gallery").forEach((gallery) => {
+    document.querySelectorAll(".main-event-poster-gallery").forEach((gallery) => {
         const cards = Array.from(
             gallery.querySelectorAll(":scope > .event-poster-frame"),
         );

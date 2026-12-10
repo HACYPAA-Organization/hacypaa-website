@@ -2518,29 +2518,29 @@ body:has(#panelist-form) .discord-widget-copy p {
   }
 }
 /* Scaryoke stacked flyer carousel */
-.scaryoke-poster-gallery {
+.main-event-poster-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   align-items: start;
 }
 
-.scaryoke-poster-gallery .event-poster-frame {
+.main-event-poster-gallery .event-poster-frame {
   min-width: 0;
   padding: 0.25rem;
 }
 
-.scaryoke-poster-gallery img {
+.main-event-poster-gallery img {
   border-radius: 0.5rem;
 }
 
-.scaryoke-poster-gallery.is-ready {
+.main-event-poster-gallery.is-ready {
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: 0.75rem 1rem 0;
 }
 
-.scaryoke-poster-gallery.is-ready > .event-poster-frame {
+.main-event-poster-gallery.is-ready > .event-poster-frame {
   grid-area: 1 / 1;
   z-index: 1;
   transform: translate(0.6rem, 0.4rem) rotate(3deg) scale(0.97);
@@ -2548,7 +2548,7 @@ body:has(#panelist-form) .discord-widget-copy p {
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-.scaryoke-poster-gallery.is-ready > .event-poster-frame.is-active {
+.main-event-poster-gallery.is-ready > .event-poster-frame.is-active {
   z-index: 2;
   transform: none;
   pointer-events: auto;
@@ -2591,7 +2591,7 @@ body:has(#panelist-form) .discord-widget-copy p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scaryoke-poster-gallery.is-ready > .event-poster-frame {
+  .main-event-poster-gallery.is-ready > .event-poster-frame {
     transition: none;
   }
 }

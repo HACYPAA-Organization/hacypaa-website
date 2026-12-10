@@ -30,10 +30,10 @@
     document.body.append(layer);
 
     const symbols = [
-        "\u{1F383}",
-        "\u{1F47B}",
-        "\u{1F480}",
-        "\u{1F608}",
+        "\u{1F384}",
+        "ornament",
+        "\u26C4",
+        "\u2744\uFE0F",
     ];
     const smallScreen = window.matchMedia("(max-width: 700px)").matches;
     const count = smallScreen ? 20 : 40;
@@ -41,8 +41,40 @@
 
     for (let index = 0; index < count; index += 1) {
         const particle = document.createElement("span");
-        particle.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
+        const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+
+        if (symbol === "ornament") {
+            const bauble = document.createElement("span");
+
+            Object.assign(bauble.style, {
+                position: "relative",
+                display: "inline-block",
+                width: "0.8em",
+                height: "0.8em",
+                margin: "0.15em 0.1em",
+                borderRadius: "50%",
+                background:
+                    "radial-gradient(circle at 30% 25%, #ffb3b3, #d62839 45%, #820b20)",
+            });
+
+            const cap = document.createElement("span");
+
+            Object.assign(cap.style, {
+                position: "absolute",
+                top: "-0.12em",
+                left: "50%",
+                transform: "translateX(-50%)",
+                width: "0.28em",
+                height: "0.16em",
+                borderRadius: "0.04em",
+                background: "#d4af37",
+            });
+
+            bauble.append(cap);
+            particle.append(bauble);
+        } else {
+            particle.textContent = symbol;
+        }
 
         Object.assign(particle.style, {
             position: "absolute",
